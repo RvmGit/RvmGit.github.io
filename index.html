@@ -1,12 +1,25 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Portfólio de Raphael Vasconcelos Morant - Ciência da Computação, Data Science, Machine Learning e Desenvolvimento de Software."
+    >
 
     <title>Raphael Morant | Portfólio</title>
 
     <style>
+
+        /* =====================================================
+           CONFIGURAÇÕES GERAIS
+        ===================================================== */
+
         * {
             margin: 0;
             padding: 0;
@@ -18,442 +31,1269 @@
             font-family: Arial, Helvetica, sans-serif;
             background-color: #0f172a;
             color: #e2e8f0;
-            line-height: 1.6;
+            line-height: 1.7;
         }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 90px 25px;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            color: #f8fafc;
+        }
+
+        .section-subtitle {
+            color: #94a3b8;
+            margin-bottom: 40px;
+            max-width: 750px;
+        }
+
+
+        /* =====================================================
+           MENU
+        ===================================================== */
 
         nav {
-            background-color: #020617;
-            padding: 20px;
-            text-align: center;
+            background-color: rgba(2, 6, 23, 0.95);
+
+            padding: 18px 25px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
             position: sticky;
             top: 0;
+
+            z-index: 1000;
+
+            border-bottom: 1px solid #1e293b;
         }
 
-        nav a {
-            color: #e2e8f0;
-            text-decoration: none;
-            margin: 0 15px;
+        .nav-name {
+            font-size: 1.2rem;
             font-weight: bold;
-        }
-
-        nav a:hover {
             color: #38bdf8;
         }
 
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+
+        /* =====================================================
+           APRESENTAÇÃO
+        ===================================================== */
+
         header {
-            min-height: 85vh;
+            min-height: 88vh;
+
+            max-width: 1100px;
+            margin: auto;
+
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 40px 20px;
+
+            padding: 60px 25px;
+        }
+
+        .intro {
+            color: #38bdf8;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+
+            font-size: 1.1rem;
         }
 
         header h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
+            font-size: 4rem;
+
+            line-height: 1.1;
+
+            color: #f8fafc;
+
+            margin-bottom: 15px;
         }
 
         header h2 {
-            color: #38bdf8;
-            margin-bottom: 20px;
+            font-size: 2rem;
+
+            color: #94a3b8;
+
+            margin-bottom: 25px;
         }
 
         header p {
-            max-width: 700px;
-            color: #94a3b8;
-            margin-bottom: 30px;
+            max-width: 750px;
+
+            color: #cbd5e1;
+
+            font-size: 1.1rem;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* =====================================================
+           BOTÕES
+        ===================================================== */
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .button {
             display: inline-block;
+
             background-color: #38bdf8;
+
             color: #020617;
-            padding: 12px 24px;
-            margin: 5px;
+
+            padding: 12px 22px;
+
             border-radius: 6px;
+
             text-decoration: none;
+
             font-weight: bold;
+
+            transition: 0.2s;
         }
 
         .button:hover {
             background-color: #7dd3fc;
+            transform: translateY(-2px);
         }
 
-        section {
-            max-width: 1000px;
-            margin: auto;
-            padding: 70px 20px;
-        }
+        .button-secondary {
+            background-color: transparent;
 
-        section h2 {
             color: #38bdf8;
-            margin-bottom: 30px;
-            font-size: 2rem;
+
+            border: 1px solid #38bdf8;
         }
+
+        .button-secondary:hover {
+            background-color: #38bdf8;
+            color: #020617;
+        }
+
+
+        /* =====================================================
+           SOBRE MIM
+        ===================================================== */
+
+        .about-content {
+            max-width: 850px;
+
+            font-size: 1.05rem;
+
+            color: #cbd5e1;
+        }
+
+        .about-content p {
+            margin-bottom: 18px;
+        }
+
+
+        /* =====================================================
+           HABILIDADES
+        ===================================================== */
 
         .skills {
             display: flex;
+
             flex-wrap: wrap;
-            gap: 10px;
+
+            gap: 12px;
         }
 
         .skill {
             background-color: #1e293b;
+
             padding: 10px 18px;
+
             border-radius: 20px;
+
+            border: 1px solid #334155;
+
+            color: #e2e8f0;
+
+            transition: 0.2s;
         }
+
+        .skill:hover {
+            border-color: #38bdf8;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           PROJETOS
+        ===================================================== */
 
         .projects {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 25px;
         }
 
         .card {
             background-color: #1e293b;
-            padding: 25px;
+
+            padding: 28px;
+
             border-radius: 10px;
+
+            border: 1px solid #334155;
+
+            display: flex;
+
+            flex-direction: column;
+
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+
+            border-color: #38bdf8;
+        }
+
+        .card-category {
+            color: #38bdf8;
+
+            font-size: 0.85rem;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
         }
 
         .card h3 {
-            color: #38bdf8;
-            margin-bottom: 10px;
+            color: #f8fafc;
+
+            font-size: 1.4rem;
+
+            margin-bottom: 15px;
         }
 
         .card p {
             color: #cbd5e1;
+
             margin-bottom: 15px;
         }
 
-        .card a {
+        .technologies {
+            margin-top: auto;
+
+            padding-top: 15px;
+
+            color: #94a3b8;
+
+            font-size: 0.9rem;
+        }
+
+        .card-link {
+            display: inline-block;
+
+            margin-top: 18px;
+
             color: #38bdf8;
+
             text-decoration: none;
+
             font-weight: bold;
         }
 
-        .education {
-            background-color: #1e293b;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 20px;
+        .card-link:hover {
+            text-decoration: underline;
         }
 
-        footer {
-            text-align: center;
-            padding: 40px;
-            background-color: #020617;
+
+        /* =====================================================
+           FORMAÇÃO
+        ===================================================== */
+
+        .timeline-item {
+            background-color: #1e293b;
+
+            padding: 25px;
+
+            border-left: 4px solid #38bdf8;
+
+            margin-bottom: 20px;
+
+            border-radius: 4px;
+        }
+
+        .timeline-item h3 {
+            color: #f8fafc;
+
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .institution {
+            color: #38bdf8;
+
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
             color: #94a3b8;
         }
 
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 2.2rem;
+
+        /* =====================================================
+           CONTATO
+        ===================================================== */
+
+        .contact {
+            text-align: center;
+
+            max-width: 750px;
+        }
+
+        .contact p {
+            color: #cbd5e1;
+
+            margin-bottom: 30px;
+
+            font-size: 1.05rem;
+        }
+
+        .contact .buttons {
+            justify-content: center;
+        }
+
+
+        /* =====================================================
+           RODAPÉ
+        ===================================================== */
+
+        footer {
+            text-align: center;
+
+            padding: 35px 20px;
+
+            background-color: #020617;
+
+            color: #64748b;
+
+            border-top: 1px solid #1e293b;
+        }
+
+
+        /* =====================================================
+           CELULARES
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+
+                gap: 10px;
             }
 
-            nav a {
-                display: inline-block;
-                margin: 5px;
+            .nav-links {
+                text-align: center;
             }
+
+            .nav-links a {
+                margin: 5px 8px;
+
+                display: inline-block;
+            }
+
+            header h1 {
+                font-size: 2.7rem;
+            }
+
+            header h2 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 65px 20px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
         }
+
     </style>
+
 </head>
+
 
 <body>
 
+
+<!-- =====================================================
+     MENU
+===================================================== -->
+
+
 <nav>
-    <a href="#sobre">Sobre</a>
-    <a href="#habilidades">Habilidades</a>
-    <a href="#projetos">Projetos</a>
-    <a href="#educacao">Educação</a>
-    <a href="#contato">Contato</a>
+
+    <div class="nav-name">
+        Raphael Morant
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#sobre">
+            Sobre
+        </a>
+
+        <a href="#habilidades">
+            Habilidades
+        </a>
+
+        <a href="#projetos">
+            Projetos
+        </a>
+
+        <a href="#educacao">
+            Formação
+        </a>
+
+        <a href="#contato">
+            Contato
+        </a>
+
+    </div>
+
 </nav>
+
+
+
+<!-- =====================================================
+     APRESENTAÇÃO
+===================================================== -->
+
 
 <header>
 
-    <h1>Raphael Vasconcelos Morant</h1>
+    <div class="intro">
+        Olá, meu nome é
+    </div>
 
-    <h2>Ciência da Computação | Data Science | Machine Learning</h2>
+
+    <h1>
+        Raphael Vasconcelos Morant
+    </h1>
+
+
+    <h2>
+        Ciência da Computação, Data Science e Machine Learning
+    </h2>
+
 
     <p>
-        Graduado em Ciência da Computação pela CESAR School, com experiência
-        em desenvolvimento de software, análise de dados, Machine Learning
-        e desenvolvimento de projetos tecnológicos.
+
+        Graduado em Ciência da Computação pela CESAR School,
+        com experiência em desenvolvimento de software,
+        análise de dados e Machine Learning.
+
+        Tenho interesse no desenvolvimento de soluções
+        baseadas em dados e na aplicação de Inteligência
+        Artificial para resolução de problemas reais.
+
     </p>
 
-<div>
-    <a class="button"
-       href="https://github.com/RvmGit"
-       target="_blank">
-        GitHub
-    </a>
 
-    <a class="button"
-       href="Raphael%20Morant%20CV.pdf"
-       target="_blank">
-        Ver Currículo
-    </a>
+    <div class="buttons">
 
-    <a class="button"
-       href="Raphael%20Morant%20CV.pdf"
-       download>
-        Baixar Currículo
-    </a>
 
-    <a class="button"
-       href="mailto:morantas45@gmail.com">
-        Contato
-    </a>
-</div>
+        <a
+            class="button"
+            href="#projetos"
+        >
+            Conheça meus projetos
+        </a>
+
+
+        <a
+            class="button button-secondary"
+            href="https://github.com/RvmGit"
+            target="_blank"
+        >
+            GitHub
+        </a>
+
+
+        <a
+            class="button button-secondary"
+            href="Raphael%20Morant%20CV.pdf"
+            target="_blank"
+        >
+            Ver Currículo
+        </a>
+
+
+    </div>
 
 </header>
 
 
+
+<!-- =====================================================
+     SOBRE MIM
+===================================================== -->
+
+
 <section id="sobre">
 
-    <h2>Sobre Mim</h2>
 
-    <p>
-        Sou graduado em Ciência da Computação pela CESAR School e tenho
-        interesse nas áreas de Ciência de Dados, Machine Learning,
-        Inteligência Artificial e desenvolvimento de software.
+    <h2 class="section-title">
+        Sobre Mim
+    </h2>
 
-        Durante minha formação, participei de projetos envolvendo análise
-        de dados, segurança viária, desenvolvimento de software e pesquisa.
 
-        Também possuo experiência com liderança e organização de equipes,
-        tanto em projetos acadêmicos quanto em ambientes colaborativos
-        de alta complexidade.
+    <p class="section-subtitle">
+
+        Um pouco sobre minha trajetória profissional,
+        acadêmica e áreas de interesse.
+
     </p>
 
+
+    <div class="about-content">
+
+
+        <p>
+
+            Sou graduado em Ciência da Computação pela
+            CESAR School e tenho interesse nas áreas de
+            Ciência de Dados, Machine Learning,
+            Inteligência Artificial e desenvolvimento
+            de software.
+
+        </p>
+
+
+        <p>
+
+            Durante minha formação, participei de projetos
+            envolvendo análise de dados, desenvolvimento
+            de software, segurança viária e pesquisa.
+
+            Essas experiências envolveram desde a análise
+            de grandes conjuntos de dados até o desenvolvimento
+            de protótipos e ferramentas para solução de
+            problemas reais.
+
+        </p>
+
+
+        <p>
+
+            Também possuo experiência em liderança,
+            comunicação e organização de equipes,
+            desenvolvida tanto em projetos acadêmicos
+            quanto em ambientes colaborativos de
+            alta complexidade.
+
+        </p>
+
+
+    </div>
+
+
 </section>
+
+
+
+<!-- =====================================================
+     HABILIDADES
+===================================================== -->
 
 
 <section id="habilidades">
 
-    <h2>Habilidades Técnicas</h2>
+
+    <h2 class="section-title">
+        Habilidades Técnicas
+    </h2>
+
+
+    <p class="section-subtitle">
+
+        Tecnologias e ferramentas utilizadas em projetos
+        acadêmicos e pessoais.
+
+    </p>
+
 
     <div class="skills">
 
-        <div class="skill">Python</div>
 
-        <div class="skill">C++</div>
+        <div class="skill">
+            Python
+        </div>
 
-        <div class="skill">Java</div>
 
-        <div class="skill">Pandas</div>
+        <div class="skill">
+            C++
+        </div>
 
-        <div class="skill">Machine Learning</div>
 
-        <div class="skill">Data Science</div>
+        <div class="skill">
+            Java
+        </div>
 
-        <div class="skill">Jupyter Notebook</div>
 
-        <div class="skill">Git</div>
+        <div class="skill">
+            Pandas
+        </div>
 
-        <div class="skill">GitHub</div>
 
-        <div class="skill">Arduino</div>
+        <div class="skill">
+            Scikit-learn
+        </div>
 
-        <div class="skill">Excel</div>
 
-        <div class="skill">Inglês Fluente</div>
+        <div class="skill">
+            XGBoost
+        </div>
+
+
+        <div class="skill">
+            Machine Learning
+        </div>
+
+
+        <div class="skill">
+            Data Science
+        </div>
+
+
+        <div class="skill">
+            SHAP
+        </div>
+
+
+        <div class="skill">
+            Jupyter Notebook
+        </div>
+
+
+        <div class="skill">
+            Google Colab
+        </div>
+
+
+        <div class="skill">
+            Git
+        </div>
+
+
+        <div class="skill">
+            GitHub
+        </div>
+
+
+        <div class="skill">
+            Docker
+        </div>
+
+
+        <div class="skill">
+            Arduino
+        </div>
+
+
+        <div class="skill">
+            Inglês Fluente
+        </div>
+
 
     </div>
 
+
 </section>
+
+
+
+<!-- =====================================================
+     PROJETOS
+===================================================== -->
 
 
 <section id="projetos">
 
-    <h2>Projetos em Destaque</h2>
+
+    <h2 class="section-title">
+        Projetos em Destaque
+    </h2>
+
+
+    <p class="section-subtitle">
+
+        Alguns dos principais projetos acadêmicos,
+        profissionais e pessoais desenvolvidos ao
+        longo da minha formação.
+
+    </p>
+
 
     <div class="projects">
 
 
+
+        <!-- TCC -->
+
+
         <div class="card">
 
-            <h3>Way Tracing</h3>
+
+            <div class="card-category">
+                MACHINE LEARNING • DATA SCIENCE
+            </div>
+
+
+            <h3>
+                Predição de Resultados da NBA
+            </h3>
+
 
             <p>
-                Projeto de análise de segurança viária utilizando Python
-                e técnicas de análise de dados.
+
+                Trabalho de Conclusão de Curso voltado
+                para a utilização de Machine Learning
+                na predição de resultados de partidas
+                da NBA.
+
             </p>
 
-            <p>
-                Foram analisados aproximadamente 44 mil acidentes e
-                7 mil pontos de incidentes na cidade do Recife.
-            </p>
 
             <p>
-                O projeto incluiu a geração de mapas de calor e o
-                desenvolvimento de um protótipo para identificação
-                de regiões com maior risco de acidentes graves.
+
+                O projeto compara diferentes algoritmos
+                de classificação e utiliza SHAP para
+                analisar a influência das características
+                dos jogadores nas previsões realizadas
+                pelos modelos.
+
             </p>
+
+
+            <div class="technologies">
+
+                Python • Pandas • Scikit-learn •
+                XGBoost • SHAP • Machine Learning
+
+            </div>
+
 
         </div>
 
 
+
+        <!-- WAY TRACING -->
+
+
         <div class="card">
 
-            <h3>Kûara</h3>
+
+            <div class="card-category">
+                DATA SCIENCE • SEGURANÇA VIÁRIA
+            </div>
+
+
+            <h3>
+                Way Tracing
+            </h3>
+
 
             <p>
-                Projeto desenvolvido em parceria com o Grupo Matrioska,
-                Werkbund, CESAR School e Secretaria de Turismo de Olinda.
+
+                Projeto de análise de segurança viária
+                utilizando Python e técnicas de análise
+                de dados.
+
             </p>
 
+
             <p>
-                Desenvolvimento de uma metodologia de coleta de dados
-                qualitativos durante o Carnaval de Olinda para auxiliar
-                na identificação de pontos positivos e problemas
+
+                Foram analisados aproximadamente
+                44 mil acidentes e 7 mil pontos de
+                incidentes na cidade do Recife.
+
+            </p>
+
+
+            <p>
+
+                O projeto incluiu mapas de calor e o
+                desenvolvimento de um protótipo para
+                identificação de regiões com maior
+                risco de acidentes graves.
+
+            </p>
+
+
+            <div class="technologies">
+
+                Python • Data Analysis •
+                Visualização de Dados
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- KÛARA -->
+
+
+        <div class="card">
+
+
+            <div class="card-category">
+                DESENVOLVIMENTO • PESQUISA
+            </div>
+
+
+            <h3>
+                Kûara
+            </h3>
+
+
+            <p>
+
+                Projeto desenvolvido em parceria com
+                Grupo Matrioska, Werkbund,
+                CESAR School e Secretaria de Turismo
+                de Olinda.
+
+            </p>
+
+
+            <p>
+
+                Desenvolvimento de uma metodologia
+                de coleta de dados qualitativos durante
+                o Carnaval de Olinda.
+
+            </p>
+
+
+            <p>
+
+                O objetivo foi auxiliar na identificação
+                de pontos positivos e problemas
                 enfrentados pelos participantes do evento.
+
             </p>
 
+
         </div>
+
+
+
+        <!-- ODIN -->
 
 
         <div class="card">
 
-            <h3>Projeto Odin</h3>
+
+            <div class="card-category">
+                SOFTWARE • DATA SCIENCE
+            </div>
+
+
+            <h3>
+                Projeto Odin
+            </h3>
+
 
             <p>
-                Projeto realizado em parceria entre a CESAR School
-                e a Neurotech.
+
+                Projeto desenvolvido em parceria entre
+                a CESAR School e a Neurotech.
+
             </p>
 
-            <p>
-                Atuação em estudo de dados e criação de variáveis
-                relevantes para o problema analisado.
-            </p>
 
             <p>
-                Projeto desenvolvido sob acordo de confidencialidade (NDA).
+
+                Atuação no estudo de dados e criação
+                de variáveis relevantes para o problema
+                analisado.
+
             </p>
+
+
+            <p>
+
+                Projeto desenvolvido sob acordo de
+                confidencialidade (NDA).
+
+            </p>
+
 
         </div>
+
+
+
+        <!-- SOUND CLOUD -->
 
 
         <div class="card">
 
-            <h3>Sound Cloud</h3>
+
+            <div class="card-category">
+                DATA ANALYSIS • PESQUISA
+            </div>
+
+
+            <h3>
+                Sound Cloud
+            </h3>
+
 
             <p>
-                Projeto de pesquisa sobre a influência das nuvens
-                na irradiação solar.
+
+                Projeto de pesquisa sobre a influência
+                das nuvens na irradiação solar.
+
             </p>
 
+
             <p>
-                Desenvolvimento de análises e visualizações comparando
-                a irradiação medida com a radiação solar esperada.
+
+                Desenvolvimento de análises e visualizações
+                comparando a irradiação medida com a
+                radiação solar esperada.
+
             </p>
+
+
+            <div class="technologies">
+
+                Python • Data Analysis •
+                Visualização de Dados
+
+            </div>
+
 
         </div>
+
+
+
+        <!-- BACK TO LIFE -->
 
 
         <div class="card">
 
-            <h3>Back to Life</h3>
+
+            <div class="card-category">
+                ARTIFICIAL INTELLIGENCE
+            </div>
+
+
+            <h3>
+                Back to Life
+            </h3>
+
 
             <p>
-                Projeto de Inteligência Artificial voltado para
-                restauração de fotografias antigas.
+
+                Projeto voltado para o estudo de técnicas
+                de Inteligência Artificial aplicadas
+                à restauração de fotografias antigas.
+
             </p>
 
+
             <p>
-                Estudo e modificação de arquiteturas baseadas em
-                Autoencoders e técnicas de Deep Learning.
+
+                Estudo e modificação de arquiteturas
+                baseadas em Autoencoders e técnicas
+                de Deep Learning.
+
             </p>
+
+
+            <div class="technologies">
+
+                Python • Deep Learning • Autoencoders
+
+            </div>
+
 
         </div>
+
+
+
+        <!-- KAGGLE -->
 
 
         <div class="card">
 
-            <h3>Competições Kaggle</h3>
+
+            <div class="card-category">
+                MACHINE LEARNING
+            </div>
+
+
+            <h3>
+                Competições Kaggle
+            </h3>
+
 
             <p>
-                Participação em competições de Machine Learning
-                e Ciência de Dados.
+
+                Participação em competições voltadas
+                para resolução de problemas utilizando
+                Machine Learning e análise de dados.
+
             </p>
 
-            <p>
-                • Binary Classification of Machine Failures
-            </p>
 
             <p>
-                • Flight Delays
+                Binary Classification of Machine Failures
             </p>
 
+
             <p>
-                • Digit Recognizer
+                Flight Delays
             </p>
+
+
+            <p>
+                Digit Recognizer
+            </p>
+
+
+            <div class="technologies">
+
+                Python • Machine Learning •
+                Data Science
+
+            </div>
+
 
         </div>
+
+
+
+        <!-- LIDERANÇA -->
+
+
+        <div class="card">
+
+
+            <div class="card-category">
+                LIDERANÇA • ORGANIZAÇÃO
+            </div>
+
+
+            <h3>
+                Liderança de Equipes
+            </h3>
+
+
+            <p>
+
+                Experiência de mais de quatro anos
+                coordenando equipes com mais de
+                vinte participantes.
+
+            </p>
+
+
+            <p>
+
+                Atuação em organização de pessoas,
+                planejamento, gerenciamento de recursos,
+                comunicação de estratégias e tomada
+                de decisões em ambientes de alta pressão.
+
+            </p>
+
+
+        </div>
+
 
     </div>
 
+
 </section>
+
+
+
+<!-- =====================================================
+     EDUCAÇÃO
+===================================================== -->
 
 
 <section id="educacao">
 
-    <h2>Educação</h2>
+
+    <h2 class="section-title">
+        Formação
+    </h2>
 
 
-    <div class="education">
+    <p class="section-subtitle">
 
-        <h3>Ciência da Computação</h3>
+        Minha trajetória acadêmica e experiências
+        educacionais.
 
-        <p>CESAR School</p>
-
-        <p>Recife, Pernambuco</p>
-
-        <p>2018 – 2024</p>
-
-    </div>
-
-
-    <div class="education">
-
-        <h3>Winter Explorer</h3>
-
-        <p>Bell Bedgebury International School</p>
-
-        <p>Kent, Reino Unido</p>
-
-        <p>2010</p>
-
-    </div>
-
-</section>
-
-
-<section id="contato">
-
-    <h2>Contato</h2>
-
-    <p>
-        Estou aberto a oportunidades profissionais e projetos
-        relacionados a desenvolvimento de software, Ciência de Dados,
-        Machine Learning e Inteligência Artificial.
     </p>
 
-    <br>
 
-    <a class="button"
-       href="mailto:morantas45@gmail.com">
-        Enviar E-mail
-    </a>
 
-    <a class="button"
-       href="https://github.com/RvmGit"
-       target="_blank">
-        GitHub
-    </a>
+    <div class="timeline-item">
+
+
+        <h3>
+            Graduação em Ciência da Computação
+        </h3>
+
+
+        <div class="institution">
+            CESAR School
+        </div>
+
+
+        <p>
+            Recife, Pernambuco
+        </p>
+
+
+        <p>
+            2018 – 2024
+        </p>
+
+
+    </div>
+
+
+
+    <div class="timeline-item">
+
+
+        <h3>
+            Winter Explorer
+        </h3>
+
+
+        <div class="institution">
+            Bell Bedgebury International School
+        </div>
+
+
+        <p>
+            Kent, Reino Unido
+        </p>
+
+
+        <p>
+            2010
+        </p>
+
+
+    </div>
+
 
 </section>
+
+
+
+<!-- =====================================================
+     CONTATO
+===================================================== -->
+
+
+<section
+    id="contato"
+    class="contact"
+>
+
+
+    <h2 class="section-title">
+        Entre em Contato
+    </h2>
+
+
+    <p>
+
+        Estou aberto a oportunidades profissionais,
+        projetos e colaborações relacionados a
+        desenvolvimento de software, Ciência de Dados,
+        Machine Learning e Inteligência Artificial.
+
+    </p>
+
+
+    <div class="buttons">
+
+
+        <a
+            class="button"
+            href="mailto:morantas45@gmail.com"
+        >
+            Enviar E-mail
+        </a>
+
+
+        <a
+            class="button button-secondary"
+            href="https://github.com/RvmGit"
+            target="_blank"
+        >
+            GitHub
+        </a>
+
+
+        <a
+            class="button button-secondary"
+            href="Raphael%20Morant%20CV.pdf"
+            target="_blank"
+        >
+            Ver Currículo
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     RODAPÉ
+===================================================== -->
 
 
 <footer>
@@ -462,7 +1302,14 @@
         © 2026 Raphael Vasconcelos Morant
     </p>
 
+    <p>
+        Desenvolvido com HTML e CSS • Hospedado no GitHub Pages
+    </p>
+
 </footer>
 
+
 </body>
+
 </html>
+```
