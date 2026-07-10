@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Raphael Morant | Portfólio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #020617;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        header {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        header p {
+            max-width: 700px;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #020617;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background-color: #7dd3fc;
+        }
+
+        section {
+            max-width: 1000px;
+            margin: auto;
+            padding: 70px 20px;
+        }
+
+        section h2 {
+            color: #38bdf8;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background-color: #1e293b;
+            padding: 10px 18px;
+            border-radius: 20px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .card a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .education {
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: #020617;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#educacao">Educação</a>
+    <a href="#contato">Contato</a>
+</nav>
+
+<header>
+
+    <h1>Raphael Vasconcelos Morant</h1>
+
+    <h2>Ciência da Computação | Data Science | Machine Learning</h2>
+
+    <p>
+        Graduado em Ciência da Computação pela CESAR School, com experiência
+        em desenvolvimento de software, análise de dados, Machine Learning
+        e desenvolvimento de projetos tecnológicos.
+    </p>
+
+    <div>
+        <a class="button"
+           href="https://github.com/RvmGit"
+           target="_blank">
+            GitHub
+        </a>
+
+        <a class="button"
+           href="mailto:morantas45@gmail.com">
+            Contato
+        </a>
+    </div>
+
+</header>
+
+
+<section id="sobre">
+
+    <h2>Sobre Mim</h2>
+
+    <p>
+        Sou graduado em Ciência da Computação pela CESAR School e tenho
+        interesse nas áreas de Ciência de Dados, Machine Learning,
+        Inteligência Artificial e desenvolvimento de software.
+
+        Durante minha formação, participei de projetos envolvendo análise
+        de dados, segurança viária, desenvolvimento de software e pesquisa.
+
+        Também possuo experiência com liderança e organização de equipes,
+        tanto em projetos acadêmicos quanto em ambientes colaborativos
+        de alta complexidade.
+    </p>
+
+</section>
+
+
+<section id="habilidades">
+
+    <h2>Habilidades Técnicas</h2>
+
+    <div class="skills">
+
+        <div class="skill">Python</div>
+
+        <div class="skill">C++</div>
+
+        <div class="skill">Java</div>
+
+        <div class="skill">Pandas</div>
+
+        <div class="skill">Machine Learning</div>
+
+        <div class="skill">Data Science</div>
+
+        <div class="skill">Jupyter Notebook</div>
+
+        <div class="skill">Git</div>
+
+        <div class="skill">GitHub</div>
+
+        <div class="skill">Arduino</div>
+
+        <div class="skill">Excel</div>
+
+        <div class="skill">Inglês Fluente</div>
+
+    </div>
+
+</section>
+
+
+<section id="projetos">
+
+    <h2>Projetos em Destaque</h2>
+
+    <div class="projects">
+
+
+        <div class="card">
+
+            <h3>Way Tracing</h3>
+
+            <p>
+                Projeto de análise de segurança viária utilizando Python
+                e técnicas de análise de dados.
+            </p>
+
+            <p>
+                Foram analisados aproximadamente 44 mil acidentes e
+                7 mil pontos de incidentes na cidade do Recife.
+            </p>
+
+            <p>
+                O projeto incluiu a geração de mapas de calor e o
+                desenvolvimento de um protótipo para identificação
+                de regiões com maior risco de acidentes graves.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Kûara</h3>
+
+            <p>
+                Projeto desenvolvido em parceria com o Grupo Matrioska,
+                Werkbund, CESAR School e Secretaria de Turismo de Olinda.
+            </p>
+
+            <p>
+                Desenvolvimento de uma metodologia de coleta de dados
+                qualitativos durante o Carnaval de Olinda para auxiliar
+                na identificação de pontos positivos e problemas
+                enfrentados pelos participantes do evento.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Projeto Odin</h3>
+
+            <p>
+                Projeto realizado em parceria entre a CESAR School
+                e a Neurotech.
+            </p>
+
+            <p>
+                Atuação em estudo de dados e criação de variáveis
+                relevantes para o problema analisado.
+            </p>
+
+            <p>
+                Projeto desenvolvido sob acordo de confidencialidade (NDA).
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Sound Cloud</h3>
+
+            <p>
+                Projeto de pesquisa sobre a influência das nuvens
+                na irradiação solar.
+            </p>
+
+            <p>
+                Desenvolvimento de análises e visualizações comparando
+                a irradiação medida com a radiação solar esperada.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Back to Life</h3>
+
+            <p>
+                Projeto de Inteligência Artificial voltado para
+                restauração de fotografias antigas.
+            </p>
+
+            <p>
+                Estudo e modificação de arquiteturas baseadas em
+                Autoencoders e técnicas de Deep Learning.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Competições Kaggle</h3>
+
+            <p>
+                Participação em competições de Machine Learning
+                e Ciência de Dados.
+            </p>
+
+            <p>
+                • Binary Classification of Machine Failures
+            </p>
+
+            <p>
+                • Flight Delays
+            </p>
+
+            <p>
+                • Digit Recognizer
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="educacao">
+
+    <h2>Educação</h2>
+
+
+    <div class="education">
+
+        <h3>Ciência da Computação</h3>
+
+        <p>CESAR School</p>
+
+        <p>Recife, Pernambuco</p>
+
+        <p>2018 – 2024</p>
+
+    </div>
+
+
+    <div class="education">
+
+        <h3>Winter Explorer</h3>
+
+        <p>Bell Bedgebury International School</p>
+
+        <p>Kent, Reino Unido</p>
+
+        <p>2010</p>
+
+    </div>
+
+</section>
+
+
+<section id="contato">
+
+    <h2>Contato</h2>
+
+    <p>
+        Estou aberto a oportunidades profissionais e projetos
+        relacionados a desenvolvimento de software, Ciência de Dados,
+        Machine Learning e Inteligência Artificial.
+    </p>
+
+    <br>
+
+    <a class="button"
+       href="mailto:morantas45@gmail.com">
+        Enviar E-mail
+    </a>
+
+    <a class="button"
+       href="https://github.com/RvmGit"
+       target="_blank">
+        GitHub
+    </a>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 Raphael Vasconcelos Morant
+    </p>
+
+</footer>
+
+</body>
+</html>
